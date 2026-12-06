@@ -1,0 +1,1909 @@
+/* ==========================================================
+   Electrodesk - Electronics Shop Management System
+   Modern, Clean, Responsive & High-Fidelity UI Theme
+   ========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --primary-navy: #0F2147;
+    --dark-navy-start: #0B1B3A;
+    --dark-navy-end: #0F2147;
+    --accent-blue: #2563EB;
+    --accent-blue-hover: #1D4ED8;
+    --accent-blue-light: rgba(37, 99, 235, 0.12);
+    --body-bg: #F0F4F8;
+    --card-bg: #FFFFFF;
+    --card-border: #E2E8F0;
+    --card-radius: 16px;
+    --card-shadow: 0 4px 16px rgba(11, 27, 58, 0.05);
+    --text-primary: #0F172A;
+    --text-muted: #64748B;
+    --sidebar-width: 270px;
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--body-bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Main Layout */
+.main-wrapper {
+    display: flex;
+    flex: 1;
+    min-height: 100vh;
+}
+
+/* Sidebar Navigation - Fixed Dark-Navy (#0B1B3A to #0F2147) */
+.app-sidebar {
+    width: var(--sidebar-width);
+    background: linear-gradient(180deg, var(--dark-navy-start) 0%, var(--dark-navy-end) 100%);
+    min-height: 100vh;
+    color: #94A3B8;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    border-right: 1px solid rgba(255, 255, 255, 0.06);
+    z-index: 1030;
+    transition: all 0.25s ease-in-out;
+}
+
+.sidebar-brand-block {
+    padding: 1.25rem 1.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    text-decoration: none;
+}
+
+.brand-icon-tile {
+    width: 42px;
+    height: 42px;
+    background: var(--accent-blue);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 1.35rem;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4);
+    flex-shrink: 0;
+}
+
+.brand-title {
+    color: #ffffff;
+    font-size: 1.18rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin: 0;
+}
+
+.brand-subtitle {
+    color: #94A3B8;
+    font-size: 0.68rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 600;
+}
+
+.sidebar-scrollable {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0.85rem 0.75rem;
+}
+
+/* Nav Groups with small uppercase letter-spaced labels */
+.nav-group-header {
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: #64748B;
+    padding: 0.85rem 0.85rem 0.35rem;
+}
+
+.sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.65rem 0.95rem;
+    color: #94A3B8;
+    text-decoration: none;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 3px;
+    transition: all 0.15s ease-in-out;
+    position: relative;
+}
+
+.sidebar-item:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+/* Active Item: Rounded pill with blue left accent */
+.sidebar-item.active {
+    color: #ffffff;
+    background: rgba(37, 99, 235, 0.18);
+    font-weight: 600;
+    border-left: 3px solid var(--accent-blue);
+    border-top-left-radius: 4px;
+    border-bottom-left-radius: 4px;
+}
+
+.sidebar-item i {
+    font-size: 1.1rem;
+    width: 20px;
+    text-align: center;
+}
+
+/* Pinned User Block at Bottom */
+.sidebar-user-block {
+    padding: 1rem 1.15rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(11, 27, 58, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+}
+
+.user-avatar-circle {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--accent-blue);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.88rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.3);
+}
+
+.user-info-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.user-name-label {
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.86rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.user-role-blue {
+    color: #60A5FA;
+    font-size: 0.7rem;
+    font-weight: 600;
+    display: block;
+    line-height: 1.2;
+}
+
+.logout-icon-btn {
+    color: #94A3B8;
+    background: transparent;
+    border: none;
+    padding: 6px;
+    border-radius: 8px;
+    transition: all 0.15s ease;
+    text-decoration: none;
+    font-size: 1.15rem;
+}
+
+.logout-icon-btn:hover {
+    color: #EF4444;
+    background: rgba(239, 68, 68, 0.1);
+}
+
+/* Top Bar: Light with page title, calendar date, low-stock bell, user chip */
+.top-navbar {
+    background: #FFFFFF;
+    border-bottom: 1px solid var(--card-border);
+    padding: 0.75rem 1.75rem;
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    box-shadow: 0 1px 4px rgba(15, 33, 71, 0.02);
+}
+
+.topbar-date-badge {
+    background: #F1F5F9;
+    color: #475569;
+    border: 1px solid #E2E8F0;
+    padding: 0.35rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.topbar-bell-btn {
+    position: relative;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    border: 1px solid var(--card-border);
+    background: #FFFFFF;
+    color: #334155;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    transition: all 0.15s ease;
+    text-decoration: none;
+}
+
+.topbar-bell-btn:hover {
+    background: #F8FAFC;
+    color: var(--accent-blue);
+}
+
+.topbar-bell-badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    font-size: 0.65rem;
+    padding: 0.2rem 0.45rem;
+}
+
+.topbar-user-chip {
+    background: #F8FAFC;
+    border: 1px solid var(--card-border);
+    padding: 0.3rem 0.8rem 0.3rem 0.4rem;
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    text-decoration: none;
+    color: var(--text-primary);
+}
+
+/* Main Content Area */
+.content-body {
+    flex: 1;
+    padding: 1.75rem 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* Page Header: Bold H1, muted subtitle, dark-navy primary button */
+.page-header-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.75rem;
+}
+
+.page-header-container h1,
+.page-title-h1 {
+    font-size: 1.65rem;
+    font-weight: 800;
+    color: #0F172A;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.2rem;
+}
+
+.page-subtitle-muted {
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    margin-bottom: 0;
+}
+
+/* Dark-Navy Primary Button */
+.btn-primary,
+.btn-navy {
+    background-color: var(--primary-navy) !important;
+    border-color: var(--primary-navy) !important;
+    color: #FFFFFF !important;
+    font-weight: 600;
+    border-radius: 10px;
+    padding: 0.55rem 1.15rem;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 6px rgba(15, 33, 71, 0.15);
+}
+
+.btn-primary:hover,
+.btn-navy:hover {
+    background-color: #1A3469 !important;
+    border-color: #1A3469 !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(15, 33, 71, 0.25);
+}
+
+.btn-accent {
+    background-color: var(--accent-blue) !important;
+    border-color: var(--accent-blue) !important;
+    color: #FFFFFF !important;
+    font-weight: 600;
+    border-radius: 10px;
+}
+
+/* White Cards with 16px radius, soft border & shadow */
+.card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--card-radius);
+    box-shadow: var(--card-shadow);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card-header {
+    background: #FFFFFF;
+    border-bottom: 1px solid var(--card-border);
+    border-top-left-radius: var(--card-radius) !important;
+    border-top-right-radius: var(--card-radius) !important;
+    padding: 1.15rem 1.4rem;
+    font-weight: 700;
+    color: #0F172A;
+}
+
+/* KPI Cards */
+.kpi-card {
+    background: #FFFFFF;
+    border: 1px solid var(--card-border);
+    border-radius: var(--card-radius);
+    box-shadow: var(--card-shadow);
+    padding: 1.35rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(11, 27, 58, 0.08);
+}
+
+.kpi-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.75rem;
+}
+
+.kpi-label-uppercase {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #64748B;
+    margin: 0;
+}
+
+.kpi-value-large {
+    font-size: 1.95rem;
+    font-weight: 800;
+    color: #0F172A;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 0.35rem;
+}
+
+.kpi-subtext-muted {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+/* Coloured Icon Tiles (Navy, Blue, Green, Red) */
+.kpi-tile {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    flex-shrink: 0;
+}
+
+.kpi-tile-navy {
+    background: #0B1B3A;
+    color: #FFFFFF;
+}
+
+.kpi-tile-blue {
+    background: #DBEAFE;
+    color: #1D4ED8;
+}
+
+.kpi-tile-green {
+    background: #DCFCE7;
+    color: #15803D;
+}
+
+.kpi-tile-red {
+    background: #FEE2E2;
+    color: #B91C1C;
+}
+
+/* Category Cards (2-Column Grid) */
+.category-card {
+    background: #FFFFFF;
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    box-shadow: var(--card-shadow);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    transition: all 0.2s ease;
+    overflow: hidden;
+}
+
+.category-card:hover {
+    border-color: var(--accent-blue);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(37, 99, 235, 0.1);
+}
+
+.category-card-body {
+    padding: 1.4rem;
+}
+
+.category-card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.category-icon-box {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: #F1F5F9;
+    color: var(--primary-navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+}
+
+.category-code-badge {
+    background: #F1F5F9;
+    color: #475569;
+    border: 1px solid #E2E8F0;
+    border-radius: 6px;
+    font-family: monospace;
+    font-weight: 700;
+    font-size: 0.75rem;
+    padding: 0.2rem 0.5rem;
+}
+
+.category-card-footer {
+    background: #F8FAFC;
+    border-top: 1px solid var(--card-border);
+    padding: 0.85rem 1.4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+}
+
+.category-stat-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.category-stat-item .stat-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: #64748B;
+    text-transform: uppercase;
+}
+
+.category-stat-item .stat-val {
+    font-weight: 700;
+    color: #0F172A;
+    font-size: 0.92rem;
+}
+
+/* Tables */
+.table {
+    margin-bottom: 0;
+}
+
+.table th {
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #64748B;
+    background-color: #F8FAFC;
+    border-bottom: 1px solid var(--card-border);
+    padding: 0.85rem 1rem;
+}
+
+.table td {
+    vertical-align: middle;
+    font-size: 0.9rem;
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid #F1F5F9;
+}
+
+/* Permission Matrix Table */
+.perm-matrix-table th {
+    background-color: #0F2147 !important;
+    color: #FFFFFF !important;
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+    padding: 0.9rem 1rem;
+}
+
+.perm-check {
+    color: #10B981;
+    font-weight: 800;
+    font-size: 1.15rem;
+}
+
+.perm-dash {
+    color: #94A3B8;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+/* Badges */
+.badge-role-admin,
+.badge-role-system-administrator {
+    background-color: #0F2147;
+    color: #FFFFFF;
+}
+
+.badge-role-owner,
+.badge-role-shop-owner {
+    background-color: #4338CA;
+    color: #FFFFFF;
+}
+
+.badge-role-manager,
+.badge-role-shop-manager {
+    background-color: #0284C7;
+    color: #FFFFFF;
+}
+
+.badge-role-sales,
+.badge-role-sales-staff {
+    background-color: #059669;
+    color: #FFFFFF;
+}
+
+/* Report Tabs */
+.report-tabs .nav-link {
+    font-weight: 600;
+    color: #64748B;
+    border: none;
+    border-bottom: 3px solid transparent;
+    padding: 0.75rem 1.25rem;
+    border-radius: 0;
+    font-size: 0.95rem;
+}
+
+.report-tabs .nav-link.active {
+    color: var(--primary-navy);
+    border-bottom-color: var(--primary-navy);
+    background: transparent;
+}
+
+/* Pulse Animation for Low Stock Alert */
+.alert-pulse {
+    animation: alertGlow 2s infinite;
+}
+
+@keyframes alertGlow {
+    0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.4); }
+    70% { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+/* ==========================================================
+   Complete High-Contrast Print & PDF Preview Stylesheet
+   ========================================================== */
+@media print {
+    /* 1. Hide non-printable elements and background animations */
+    .no-print,
+    .app-sidebar,
+    .top-navbar,
+    .btn,
+    .btn-group,
+    .modal,
+    .modal-backdrop,
+    .offcanvas,
+    footer,
+    .report-tabs,
+    #scene,
+    #vignette-overlay,
+    .toast,
+    .alert-dismissible .btn-close {
+        display: none !important;
+        visibility: hidden !important;
+    }
+
+    /* 2. Page & Body base settings */
+    html, body {
+        background: #FFFFFF !important;
+        background-color: #FFFFFF !important;
+        color: #111827 !important;
+        font-size: 10.5pt !important;
+        line-height: 1.4 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* 3. Containers: remove glass, shadows, and overflow traps */
+    .main-wrapper,
+    .page-content,
+    .content-body,
+    .container,
+    .container-fluid {
+        display: block !important;
+        position: static !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        overflow: visible !important;
+        background: transparent !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        box-shadow: none !important;
+    }
+
+    /* 4. Complete Text Contrast: force crisp, fully visible dark letters */
+    *,
+    *::before,
+    *::after {
+        text-shadow: none !important;
+        box-shadow: none !important;
+    }
+
+    body,
+    p,
+    div,
+    span,
+    label,
+    li,
+    td,
+    th,
+    h1, h2, h3, h4, h5, h6,
+    .card-header,
+    .card-title,
+    .fw-bold,
+    .fw-semibold,
+    .text-dark,
+    .kpi-value-large {
+        color: #111827 !important;
+        opacity: 1 !important;
+        -webkit-text-fill-color: #111827 !important;
+    }
+
+    /* Secondary / Muted text: solid readable charcoal gray */
+    .text-muted,
+    .text-secondary,
+    .small.text-muted,
+    .kpi-label-uppercase,
+    .kpi-subtext-muted,
+    small {
+        color: #4b5563 !important;
+        opacity: 1 !important;
+        -webkit-text-fill-color: #4b5563 !important;
+    }
+
+    /* Brand / Primary text in print */
+    .text-primary {
+        color: #0b1b3a !important;
+        -webkit-text-fill-color: #0b1b3a !important;
+    }
+
+    .text-success {
+        color: #166534 !important;
+        -webkit-text-fill-color: #166534 !important;
+    }
+
+    .text-danger {
+        color: #991b1b !important;
+        -webkit-text-fill-color: #991b1b !important;
+    }
+
+    .text-warning {
+        color: #92400e !important;
+        -webkit-text-fill-color: #92400e !important;
+    }
+
+    .text-info {
+        color: #0369a1 !important;
+        -webkit-text-fill-color: #0369a1 !important;
+    }
+
+    /* Code elements: serial numbers, SKUs, invoices */
+    code, pre {
+        color: #111827 !important;
+        background-color: #f3f4f6 !important;
+        border: 1px solid #d1d5db !important;
+        padding: 1px 4px !important;
+        border-radius: 4px !important;
+        font-family: monospace !important;
+    }
+
+    /* 5. Cards & KPI blocks */
+    .card,
+    .kpi-card,
+    .category-card {
+        background: #FFFFFF !important;
+        background-color: #FFFFFF !important;
+        border: 1px solid #d1d5db !important;
+        border-radius: 8px !important;
+        box-shadow: none !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        margin-bottom: 1rem !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+
+    .card-header,
+    .card-footer {
+        background-color: #f8fafc !important;
+        border-color: #e2e8f0 !important;
+        color: #111827 !important;
+    }
+
+    /* 6. Tables: high contrast, no cutoff, crisp borders */
+    .table-responsive {
+        overflow: visible !important;
+        display: block !important;
+        width: 100% !important;
+    }
+
+    .table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        background-color: #FFFFFF !important;
+        color: #111827 !important;
+        border: 1px solid #d1d5db !important;
+        margin-bottom: 1rem !important;
+    }
+
+    .table th {
+        background-color: #f1f5f9 !important;
+        color: #1e293b !important;
+        border: 1px solid #cbd5e1 !important;
+        font-size: 8pt !important;
+        font-weight: 700 !important;
+        text-transform: uppercase !important;
+        padding: 6px 8px !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    .table td {
+        background-color: #FFFFFF !important;
+        color: #111827 !important;
+        border: 1px solid #e2e8f0 !important;
+        padding: 6px 8px !important;
+        font-size: 9pt !important;
+        vertical-align: middle !important;
+    }
+
+    .table-striped tbody tr:nth-of-type(odd) td,
+    .table-striped tbody tr:nth-of-type(odd) th {
+        background-color: #f8fafc !important;
+    }
+
+    .table tr {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+    }
+
+    /* 7. Badges in Print / PDF */
+    .badge {
+        border: 1px solid #94a3b8 !important;
+        font-size: 7.5pt !important;
+        padding: 2px 6px !important;
+        font-weight: 600 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    .badge.bg-success {
+        background-color: #dcfce7 !important;
+        color: #166534 !important;
+        border-color: #86efac !important;
+    }
+
+    .badge.bg-danger,
+    .badge-days-red {
+        background-color: #fee2e2 !important;
+        color: #991b1b !important;
+        border-color: #fca5a5 !important;
+    }
+
+    .badge.bg-warning,
+    .badge-days-amber {
+        background-color: #fef3c7 !important;
+        color: #92400e !important;
+        border-color: #fcd34d !important;
+    }
+
+    .badge.bg-primary {
+        background-color: #dbeafe !important;
+        color: #1e40af !important;
+        border-color: #93c5fd !important;
+    }
+
+    .badge.bg-secondary,
+    .badge.bg-dark,
+    .badge.bg-light,
+    .badge-days-green {
+        background-color: #f1f5f9 !important;
+        color: #1e293b !important;
+        border-color: #cbd5e1 !important;
+    }
+
+    /* 8. Invoice containers: pure white layout without padding cutoffs */
+    .invoice-container {
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #FFFFFF !important;
+        background-color: #FFFFFF !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        color: #111827 !important;
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    .invoice-container * {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+    }
+
+    .invoice-header {
+        border-bottom: 2px solid #111827 !important;
+    }
+
+    .brand-icon-tile {
+        background: #0B1B3A !important;
+        color: #ffffff !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    .brand-icon-tile i {
+        color: #ffffff !important;
+    }
+}
+
+
+/* ==========================================================
+   Dark Mode Palette & Controls (Screen Only)
+   ========================================================== */
+@media screen {
+[data-theme="dark"] {
+    --body-bg: #0B1120;
+    --card-bg: #1E293B;
+    --card-border: #334155;
+    --text-primary: #F1F5F9;
+    --text-muted: #94A3B8;
+}
+
+[data-theme="dark"] body {
+    background-color: #0B1120 !important;
+    color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .card {
+    background-color: #1E293B !important;
+    border-color: #334155 !important;
+    color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .top-navbar {
+    background-color: #1E293B !important;
+    border-color: #334155 !important;
+}
+
+[data-theme="dark"] .table {
+    color: #F1F5F9 !important;
+    border-color: #334155 !important;
+}
+
+[data-theme="dark"] .table-light,
+[data-theme="dark"] .table thead th {
+    background-color: #0F172A !important;
+    color: #F1F5F9 !important;
+    border-color: #334155 !important;
+}
+
+[data-theme="dark"] .form-control,
+[data-theme="dark"] .form-select,
+[data-theme="dark"] .input-group-text {
+    background-color: #0F172A !important;
+    border-color: #334155 !important;
+    color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .bg-light,
+[data-theme="dark"] .card-header.bg-white {
+    background-color: #0F172A !important;
+    color: #F1F5F9 !important;
+    border-color: #334155 !important;
+}
+
+[data-theme="dark"] .modal-content {
+    background-color: #1E293B !important;
+    border-color: #334155 !important;
+    color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .dropdown-menu {
+    background-color: #1E293B !important;
+    border-color: #334155 !important;
+    color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .dropdown-item {
+    color: #F1F5F9 !important;
+}
+
+[data-theme="dark"] .dropdown-item:hover {
+    background-color: #334155 !important;
+}
+
+[data-theme="dark"] .text-dark {
+    color: #F1F5F9 !important;
+}
+}
+
+/* ==========================================================
+   Days Left Badges & Color Coding
+   ========================================================== */
+.badge-days-green {
+    background-color: #DEF7EC;
+    color: #03543F;
+    border: 1px solid #BCF0DA;
+    font-weight: 600;
+}
+
+.badge-days-amber {
+    background-color: #FEF08A;
+    color: #713F12;
+    border: 1px solid #FDE047;
+    font-weight: 600;
+}
+
+.badge-days-red {
+    background-color: #FDE8E8;
+    color: #9B1C1C;
+    border: 1px solid #F8B4B4;
+    font-weight: 600;
+}
+
+/* ==========================================================
+   80mm Thermal Receipt Layout & Barcode Print
+   ========================================================== */
+.thermal-receipt {
+    max-width: 80mm;
+    margin: 0 auto;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 11px;
+    line-height: 1.3;
+    padding: 10px;
+    background: #FFFFFF;
+    color: #000000;
+}
+
+.thermal-divider {
+    border-top: 1px dashed #000000;
+    margin: 6px 0;
+}
+
+@media print {
+    body.print-thermal {
+        width: 80mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+    }
+    body.print-thermal .thermal-receipt {
+        max-width: 80mm !important;
+        width: 100% !important;
+        padding: 0 !important;
+        display: block !important;
+    }
+    body.print-thermal .a4-invoice {
+        display: none !important;
+    }
+}
+
+/* ==========================================================
+   Three.js Wormhole Tunnel Background Layer & Dark Glass Theme (Screen Only)
+   ========================================================== */
+@media screen {
+
+/* 4. Canvas layering */
+#scene {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    display: block;
+    z-index: 0;
+    pointer-events: none;
+}
+
+#vignette-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at center, transparent 40%, rgba(0, 0, 0, 0.35) 100%);
+}
+
+.main-wrapper {
+    position: relative;
+    z-index: 1;
+    background: transparent !important;
+}
+
+/* 1. Remove light backgrounds: canvas shows through as pure dark */
+html, body {
+    background: #000000 !important;
+    color: #e8f6ff;
+}
+
+.content-body,
+.container,
+.container-fluid {
+    background: transparent !important;
+}
+
+/* 1. Header legibility scrim & text styling */
+.page-header-container {
+    background: linear-gradient(180deg, rgba(5, 1, 15, 0.65) 0%, rgba(5, 1, 15, 0) 100%) !important;
+    padding: 1.25rem 1.5rem 1.75rem 1.5rem !important;
+    margin: -1.75rem -2rem 1.5rem -2rem !important;
+    border-radius: 0 0 16px 16px !important;
+}
+
+.page-header-container h1,
+.page-title-h1 {
+    color: #f4fbff !important;
+    text-shadow: 0 2px 18px rgba(5, 1, 15, 0.8) !important;
+    font-size: 1.75rem !important;
+    font-weight: 800 !important;
+}
+
+.page-subtitle-muted {
+    color: rgba(232, 246, 255, 0.8) !important;
+    text-shadow: 0 1px 10px rgba(5, 1, 15, 0.7) !important;
+}
+
+.page-subtitle-muted strong,
+.page-subtitle-muted .text-dark {
+    color: #f4fbff !important;
+}
+
+.page-subtitle-muted .badge {
+    background-color: rgba(43, 240, 255, 0.18) !important;
+    color: #2bf0ff !important;
+    border: 1px solid rgba(43, 240, 255, 0.35) !important;
+}
+
+/* 4. Secondary outline button (Products button, etc.) */
+.page-header-container .btn-outline-secondary,
+.btn-glass-outline {
+    border: 1px solid rgba(143, 230, 255, 0.35) !important;
+    background: rgba(10, 5, 36, 0.55) !important;
+    color: #e8f6ff !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    font-weight: 500 !important;
+    border-radius: 8px !important;
+    transition: all 0.2s ease !important;
+}
+
+.page-header-container .btn-outline-secondary:hover,
+.btn-glass-outline:hover {
+    border-color: rgba(43, 240, 255, 0.8) !important;
+    background: rgba(43, 240, 255, 0.15) !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 12px rgba(43, 240, 255, 0.25) !important;
+}
+
+/* Sidebar and top bar: solid dark navy */
+.app-sidebar {
+    background: #0B1B3A !important;
+    border-right: 1px solid rgba(143, 230, 255, 0.15) !important;
+}
+
+.sidebar-brand-block {
+    border-bottom: 1px solid rgba(143, 230, 255, 0.12) !important;
+}
+
+.sidebar-user-block {
+    border-top: 1px solid rgba(143, 230, 255, 0.12) !important;
+}
+
+/* 3. Sidebar badges */
+.app-sidebar .sidebar-item .badge {
+    color: #FFFFFF !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    min-width: 20px !important;
+    height: 19px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 6px !important;
+    border-radius: 9999px !important;
+    line-height: 1 !important;
+    margin-left: auto !important;
+}
+
+.app-sidebar .sidebar-item .badge.bg-danger {
+    background-color: #EF4444 !important;
+    color: #FFFFFF !important;
+}
+
+.app-sidebar .sidebar-item .badge.bg-warning {
+    background-color: #F59E0B !important;
+    color: #000000 !important;
+}
+
+/* Top Navigation Bar */
+.top-navbar {
+    background: #0B1B3A !important;
+    border-bottom: 1px solid rgba(143, 230, 255, 0.15) !important;
+    color: #e8f6ff !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3) !important;
+}
+
+.topbar-date-badge,
+.topbar-user-chip {
+    background: rgba(10, 5, 36, 0.6) !important;
+    color: #e8f6ff !important;
+    border: 1px solid rgba(143, 230, 255, 0.2) !important;
+}
+
+.topbar-user-chip .text-dark {
+    color: #e8f6ff !important;
+}
+
+/* 2. Top-bar elements */
+.topbar-kbd {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: rgba(232, 246, 255, 0.7) !important;
+    border: 1px solid rgba(143, 230, 255, 0.2) !important;
+    padding: 0.15rem 0.45rem !important;
+    border-radius: 6px !important;
+    font-size: 0.7rem !important;
+    font-family: inherit !important;
+    box-shadow: none !important;
+}
+
+.topbar-bell-btn {
+    position: relative !important;
+    width: 32px !important;
+    height: 32px !important;
+    border-radius: 50% !important;
+    border: 1px solid rgba(143, 230, 255, 0.25) !important;
+    background: rgba(10, 5, 36, 0.65) !important;
+    color: #e8f6ff !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 0.95rem !important;
+    transition: all 0.2s ease !important;
+    text-decoration: none !important;
+    padding: 0 !important;
+}
+
+.topbar-bell-btn:hover {
+    background: rgba(43, 240, 255, 0.15) !important;
+    border-color: rgba(43, 240, 255, 0.5) !important;
+    color: #2bf0ff !important;
+}
+
+.topbar-bell-btn i {
+    font-size: 0.95rem !important;
+}
+
+.topbar-bell-badge {
+    position: absolute !important;
+    top: -5px !important;
+    right: -5px !important;
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    min-width: 17px !important;
+    height: 17px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 4px !important;
+    border-radius: 9999px !important;
+    line-height: 1 !important;
+    border: 1px solid rgba(10, 5, 36, 0.9) !important;
+}
+
+.topbar-bell-badge.bg-danger {
+    background-color: #EF4444 !important;
+    color: #FFFFFF !important;
+}
+
+.topbar-bell-badge.bg-warning {
+    background-color: #F59E0B !important;
+    color: #000000 !important;
+}
+
+/* New Sale button in top bar: filled primary navy/cyan-gradient */
+.top-navbar .btn-navy,
+.top-navbar a[href*="pos"] {
+    background: linear-gradient(135deg, #0F2147 0%, #1d4ed8 50%, #0F2147 100%) !important;
+    border: 1px solid rgba(43, 240, 255, 0.5) !important;
+    color: #ffffff !important;
+    box-shadow: 0 2px 10px rgba(43, 240, 255, 0.25) !important;
+    font-weight: 600 !important;
+    padding: 0.35rem 0.85rem !important;
+    border-radius: 8px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.35rem !important;
+}
+
+.top-navbar .btn-navy:hover,
+.top-navbar a[href*="pos"]:hover {
+    border-color: #2bf0ff !important;
+    box-shadow: 0 4px 16px rgba(43, 240, 255, 0.45) !important;
+    color: #ffffff !important;
+}
+
+/* 2. Dark glass cards, tables, alert banners */
+.card,
+.kpi-card,
+.category-card,
+.list-group-item,
+.modal-content,
+.offcanvas {
+    background: rgba(10, 5, 36, 0.55) !important;
+    backdrop-filter: blur(14px) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+    border: 1px solid rgba(143, 230, 255, 0.15) !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.37) !important;
+}
+
+.card-header,
+.category-card-footer,
+.modal-header,
+.modal-footer {
+    background: rgba(10, 5, 36, 0.45) !important;
+    border-color: rgba(143, 230, 255, 0.12) !important;
+    color: #e8f6ff !important;
+}
+
+.alert {
+    background: rgba(10, 5, 36, 0.65) !important;
+    backdrop-filter: blur(14px) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+    border: 1px solid rgba(143, 230, 255, 0.2) !important;
+    color: #e8f6ff !important;
+}
+
+/* Text inside: primary #e8f6ff, secondary rgba(232, 246, 255, 0.65) */
+h1, h2, h3, h4, h5, h6,
+.card-header,
+.card-title,
+.fw-bold,
+.text-dark,
+.kpi-value-large {
+    color: #e8f6ff !important;
+}
+
+.text-muted,
+.text-secondary,
+.small.text-muted,
+.kpi-label-uppercase,
+.kpi-subtext-muted {
+    color: rgba(232, 246, 255, 0.65) !important;
+}
+
+/* 5. Table readability & Action Required table rows */
+.table {
+    --bs-table-bg: transparent !important;
+    --bs-table-color: #e8f6ff !important;
+    color: #e8f6ff !important;
+    border-color: rgba(143, 230, 255, 0.12) !important;
+}
+
+.table th {
+    background-color: rgba(10, 5, 36, 0.8) !important;
+    color: rgba(232, 246, 255, 0.85) !important;
+    border-bottom: 1px solid rgba(143, 230, 255, 0.2) !important;
+    font-size: 0.74rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.06em !important;
+}
+
+.table tbody tr {
+    background-color: rgba(10, 5, 36, 0.7) !important;
+}
+
+.table td {
+    background-color: transparent !important;
+    color: #e8f6ff !important;
+    border-bottom: 1px solid rgba(143, 230, 255, 0.1) !important;
+}
+
+.table-hover tbody tr:hover td {
+    background-color: rgba(143, 230, 255, 0.12) !important;
+    color: #ffffff !important;
+}
+
+.table td code {
+    color: #2bf0ff !important;
+    background: rgba(43, 240, 255, 0.12) !important;
+    padding: 2px 6px !important;
+    border-radius: 4px !important;
+    border: 1px solid rgba(43, 240, 255, 0.2) !important;
+}
+
+/* Brightened status badges on dark glass */
+.badge.bg-success,
+.text-success,
+.perm-check {
+    color: #00f0a0 !important;
+}
+
+.badge.bg-success-subtle {
+    background-color: rgba(0, 240, 160, 0.18) !important;
+    color: #00f0a0 !important;
+    border: 1px solid rgba(0, 240, 160, 0.35) !important;
+}
+
+.badge.bg-danger,
+.text-danger {
+    color: #ff4d6d !important;
+}
+
+.badge.bg-danger-subtle {
+    background-color: rgba(255, 77, 109, 0.18) !important;
+    color: #ff4d6d !important;
+    border: 1px solid rgba(255, 77, 109, 0.35) !important;
+}
+
+.badge.bg-warning,
+.text-warning {
+    color: #ffbe3b !important;
+}
+
+.badge.bg-warning-subtle {
+    background-color: rgba(255, 190, 59, 0.18) !important;
+    color: #ffbe3b !important;
+    border: 1px solid rgba(255, 190, 59, 0.35) !important;
+}
+
+.badge.bg-primary,
+.badge.bg-primary-subtle {
+    background-color: rgba(43, 240, 255, 0.18) !important;
+    color: #2bf0ff !important;
+    border: 1px solid rgba(43, 240, 255, 0.35) !important;
+}
+
+.badge.bg-light {
+    background-color: rgba(143, 230, 255, 0.12) !important;
+    color: #e8f6ff !important;
+    border: 1px solid rgba(143, 230, 255, 0.25) !important;
+}
+
+/* Forms and Inputs */
+.form-control,
+.form-select {
+    background-color: rgba(10, 5, 36, 0.65) !important;
+    border: 1px solid rgba(143, 230, 255, 0.2) !important;
+    color: #e8f6ff !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background-color: rgba(10, 5, 36, 0.85) !important;
+    border-color: #2bf0ff !important;
+    color: #e8f6ff !important;
+    box-shadow: 0 0 0 0.25rem rgba(43, 240, 255, 0.25) !important;
+}
+
+.form-control::placeholder {
+    color: rgba(232, 246, 255, 0.45) !important;
+}
+
+.input-group-text {
+    background-color: rgba(10, 5, 36, 0.75) !important;
+    border: 1px solid rgba(143, 230, 255, 0.2) !important;
+    color: rgba(232, 246, 255, 0.7) !important;
+}
+
+/* Dropdowns & Modals */
+.dropdown-menu {
+    background-color: rgba(11, 27, 58, 0.95) !important;
+    backdrop-filter: blur(14px) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+    border: 1px solid rgba(143, 230, 255, 0.2) !important;
+}
+
+.dropdown-item {
+    color: #e8f6ff !important;
+}
+
+.dropdown-item:hover {
+    background-color: rgba(43, 240, 255, 0.15) !important;
+    color: #ffffff !important;
+}
+
+.dropdown-divider {
+    border-color: rgba(143, 230, 255, 0.15) !important;
+}
+
+/* 6. Universal Dark Glass Overrides (Remove any white box/panel leaks) */
+.bg-white,
+.card-header.bg-white,
+.card-body.bg-white,
+.card-footer.bg-white,
+.card.bg-white,
+div.bg-white {
+    background-color: transparent !important;
+}
+
+.input-group-text.bg-white {
+    background-color: rgba(10, 5, 36, 0.75) !important;
+    border-color: rgba(143, 230, 255, 0.2) !important;
+    color: rgba(232, 246, 255, 0.7) !important;
+}
+
+@media screen {
+    .invoice-container.bg-white,
+    .thermal-receipt-container.bg-white {
+        background-color: rgba(10, 5, 36, 0.75) !important;
+        backdrop-filter: blur(14px) !important;
+        -webkit-backdrop-filter: blur(14px) !important;
+        border: 1px solid rgba(143, 230, 255, 0.2) !important;
+        color: #e8f6ff !important;
+    }
+}
+
+/* KPI Card Icons */
+.kpi-tile-navy {
+    background: rgba(15, 33, 71, 0.9) !important;
+    border: 1px solid rgba(143, 230, 255, 0.25) !important;
+    color: #2bf0ff !important;
+}
+.kpi-tile-blue {
+    background: rgba(37, 99, 235, 0.3) !important;
+    border: 1px solid rgba(37, 99, 235, 0.5) !important;
+    color: #60a5fa !important;
+}
+.kpi-tile-green {
+    background: rgba(16, 185, 129, 0.25) !important;
+    border: 1px solid rgba(16, 185, 129, 0.45) !important;
+    color: #34d399 !important;
+}
+.kpi-tile-red {
+    background: rgba(239, 68, 68, 0.25) !important;
+    border: 1px solid rgba(239, 68, 68, 0.45) !important;
+    color: #f87171 !important;
+}
+
+/* POS Specific Cards on Dark Glass */
+.pos-cart-panel {
+    background: rgba(10, 5, 36, 0.6) !important;
+    border: 1px solid rgba(143, 230, 255, 0.2) !important;
+}
+
+.pos-product-card {
+    background: rgba(10, 5, 36, 0.55) !important;
+    border: 1px solid rgba(143, 230, 255, 0.15) !important;
+}
+
+.pos-product-card:hover {
+    border-color: #2bf0ff !important;
+    box-shadow: 0 4px 20px rgba(43, 240, 255, 0.2) !important;
+}
+
+/* Light/Dark Mode toggle consistency */
+[data-theme="light"] body {
+    color: #e8f6ff !important;
+}
+
+[data-theme="light"] .card,
+[data-theme="light"] .kpi-card,
+[data-theme="light"] .category-card,
+[data-theme="light"] .list-group-item,
+[data-theme="light"] .modal-content {
+    background: rgba(10, 5, 36, 0.5) !important;
+    border: 1px solid rgba(143, 230, 255, 0.2) !important;
+}
+}
+
+/* Modal and Backdrop Stacking & Click-Through Prevention */
+.modal {
+    z-index: 1065 !important;
+}
+
+.modal:not(.show) {
+    display: none !important;
+    pointer-events: none !important;
+}
+
+.modal-backdrop {
+    z-index: 1055 !important;
+}
+
+.modal-backdrop.show {
+    opacity: 0.65 !important;
+}
+
+.modal-backdrop:not(.show) {
+    display: none !important;
+    pointer-events: none !important;
+}
+
+body:not(.modal-open) {
+    pointer-events: auto !important;
+}
+
+/* ========================================================
+   Part A2: Dark-Glass Toolbar Buttons & Scrim (Invoice & Similar)
+   ======================================================== */
+.invoice-toolbar-scrim,
+.toolbar-scrim {
+    background: rgba(10, 5, 36, 0.72) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(143, 230, 255, 0.25) !important;
+    border-radius: 16px !important;
+    padding: 12px 18px !important;
+    box-shadow: 0 8px 32px rgba(5, 1, 15, 0.45) !important;
+}
+
+.invoice-toolbar-btn,
+.dark-glass-btn,
+.invoice-toolbar-scrim .btn {
+    background: rgba(10, 5, 36, 0.7) !important;
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+    border: 1px solid rgba(143, 230, 255, 0.3) !important;
+    color: #e8f6ff !important;
+    font-weight: 600 !important;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.invoice-toolbar-btn:hover,
+.dark-glass-btn:hover,
+.invoice-toolbar-scrim .btn:hover {
+    border-color: rgba(143, 230, 255, 0.6) !important;
+    color: #ffffff !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 4px 14px rgba(43, 240, 255, 0.25) !important;
+}
+
+.invoice-toolbar-btn.active,
+.invoice-toolbar-btn:active,
+.dark-glass-btn.active,
+.invoice-toolbar-scrim .btn.active {
+    background: linear-gradient(135deg, #0b1b3a 0%, #00b4d8 100%) !important;
+    border-color: rgba(143, 230, 255, 0.8) !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 16px rgba(43, 240, 255, 0.4) !important;
+}
+
+/* Fix WhatsApp button: keep green accent, brighter text */
+.invoice-btn-whatsapp,
+.invoice-toolbar-scrim .btn-outline-success {
+    background: rgba(10, 5, 36, 0.7) !important;
+    border-color: rgba(37, 211, 102, 0.6) !important;
+    color: #25d366 !important;
+}
+
+.invoice-btn-whatsapp:hover,
+.invoice-toolbar-scrim .btn-outline-success:hover {
+    border-color: #25d366 !important;
+    color: #4ade80 !important;
+    box-shadow: 0 4px 14px rgba(37, 211, 102, 0.35) !important;
+}
+
+/* Primary / Print / Save PDF / New Sale */
+.invoice-btn-primary,
+.invoice-toolbar-scrim .btn-navy {
+    background: linear-gradient(135deg, #0f2147 0%, #1e40af 100%) !important;
+    border-color: rgba(143, 230, 255, 0.4) !important;
+    color: #ffffff !important;
+}
+
+.invoice-btn-primary:hover,
+.invoice-toolbar-scrim .btn-navy:hover {
+    border-color: rgba(143, 230, 255, 0.8) !important;
+    box-shadow: 0 4px 16px rgba(43, 240, 255, 0.35) !important;
+}
+
+/* ========================================================
+   Part A3: Dashboard Header Text & Shop Owner Pill
+   ======================================================== */
+[data-bg-intensity="hero"] .page-title-h1,
+.dashboard-hero-title {
+    text-shadow: 0 2px 14px rgba(5, 1, 15, 0.8) !important;
+}
+
+[data-bg-intensity="hero"] .page-subtitle-muted,
+.dashboard-hero-subtitle {
+    text-shadow: 0 2px 14px rgba(5, 1, 15, 0.8) !important;
+    color: rgba(232, 246, 255, 0.85) !important;
+}
+
+[data-bg-intensity="hero"] .page-subtitle-muted strong {
+    color: #ffffff !important;
+}
+
+.role-pill-shop-owner,
+[data-bg-intensity="hero"] .page-header-container .badge {
+    background: rgba(10, 5, 36, 0.7) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    color: #8fe6ff !important;
+    border: 1px solid rgba(143, 230, 255, 0.3) !important;
+    font-weight: 600 !important;
+}
+
+/* ========================================================
+   Issue 17: Reduce Motion & Visual Effects Mode
+   ======================================================== */
+.reduce-effects #scene,
+.reduce-effects #tunnel-overlay,
+.reduce-effects #vignette-overlay {
+    display: none !important;
+}
+
+.reduce-effects *,
+.reduce-effects *::before,
+.reduce-effects *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+}
+
+/* ========================================================
+   Issue 17: POS & Invoice Enhanced Text Contrast
+   ======================================================== */
+/* POS Product Cards Text Contrast */
+.pos-product-card {
+    background: rgba(15, 23, 42, 0.75) !important;
+    border: 1px solid rgba(143, 230, 255, 0.2) !important;
+    color: #f8fafc !important;
+}
+
+.pos-product-card .text-dark,
+.pos-product-card h6 {
+    color: #f8fafc !important;
+}
+
+.pos-product-card .text-muted {
+    color: #94a3b8 !important;
+}
+
+.pos-product-card .text-secondary {
+    color: #cbd5e1 !important;
+}
+
+.pos-product-card .fs-5.text-dark {
+    color: #38bdf8 !important;
+}
+
+.pos-cart-panel {
+    background: rgba(15, 23, 42, 0.85) !important;
+    border: 1px solid rgba(143, 230, 255, 0.25) !important;
+}
+
+/* POS Product Cards & Search Integrated Theme */
+.pos-product-card {
+    background: rgba(10, 5, 36, 0.65) !important;
+    backdrop-filter: blur(14px) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+    border: 1px solid rgba(143, 230, 255, 0.2) !important;
+    border-radius: 16px !important;
+    color: #f8fafc !important;
+    box-shadow: 0 4px 20px rgba(5, 1, 15, 0.35) !important;
+    transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.pos-product-card:hover {
+    background: rgba(15, 23, 42, 0.8) !important;
+    border-color: rgba(43, 240, 255, 0.55) !important;
+    transform: translateY(-3px) !important;
+    box-shadow: 0 8px 30px rgba(43, 240, 255, 0.22) !important;
+}
+
+.pos-product-card .text-dark,
+.pos-product-card h6,
+.pos-product-card .fw-bold {
+    color: #ffffff !important;
+}
+
+.pos-product-card .text-muted {
+    color: rgba(226, 232, 240, 0.75) !important;
+}
+
+.pos-product-card .text-secondary {
+    color: rgba(203, 213, 225, 0.85) !important;
+}
+
+.pos-product-card .fs-5 {
+    color: #38bdf8 !important;
+    font-weight: 700 !important;
+}
+
+.pos-product-card .border-top {
+    border-color: rgba(143, 230, 255, 0.15) !important;
+}
+
+.pos-stock-badge-active {
+    background: rgba(43, 240, 255, 0.12) !important;
+    color: #8fe6ff !important;
+    border: 1px solid rgba(143, 230, 255, 0.28) !important;
+    font-weight: 600 !important;
+}
+
+/* POS Search & Filters Bar */
+.pos-search-card {
+    background: rgba(10, 5, 36, 0.65) !important;
+    backdrop-filter: blur(14px) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+    border: 1px solid rgba(143, 230, 255, 0.2) !important;
+}
+
+.pos-search-card .input-group-text {
+    background: rgba(15, 23, 42, 0.75) !important;
+    border-color: rgba(143, 230, 255, 0.25) !important;
+    color: #38bdf8 !important;
+}
+
+.pos-search-card .form-control {
+    background: rgba(15, 23, 42, 0.7) !important;
+    border-color: rgba(143, 230, 255, 0.25) !important;
+    color: #ffffff !important;
+}
+
+.pos-search-card .form-control:focus {
+    background: rgba(15, 23, 42, 0.85) !important;
+    border-color: #38bdf8 !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.3) !important;
+}
+
+.pos-search-card .form-control::placeholder {
+    color: #94a3b8 !important;
+}
+
+.pos-search-card .form-select {
+    background-color: rgba(15, 23, 42, 0.85) !important;
+    border-color: rgba(143, 230, 255, 0.25) !important;
+    color: #ffffff !important;
+}
+
+/* POS Cart Panel Integrated Theme */
+.pos-cart-panel {
+    background: rgba(10, 5, 36, 0.75) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    border: 1px solid rgba(143, 230, 255, 0.25) !important;
+    box-shadow: 0 12px 36px rgba(5, 1, 15, 0.45) !important;
+}
+
+.pos-cart-panel .pos-cart-header {
+    background: rgba(15, 23, 42, 0.88) !important;
+    border-bottom: 1px solid rgba(143, 230, 255, 0.2) !important;
+}
+
+.pos-cart-panel .pos-cart-title {
+    color: #ffffff !important;
+}
+
+.pos-cart-panel .pos-customer-box {
+    background: rgba(15, 23, 42, 0.6) !important;
+    border-bottom: 1px solid rgba(143, 230, 255, 0.15) !important;
+}
+
+.pos-cart-panel .pos-tradein-box {
+    background: rgba(15, 23, 42, 0.6) !important;
+    border: 1px solid rgba(143, 230, 255, 0.2) !important;
+}
+
+.pos-cart-panel .pos-payment-box {
+    background: rgba(15, 23, 42, 0.7) !important;
+    border: 1px solid rgba(143, 230, 255, 0.2) !important;
+}
+
+.pos-cart-panel .pos-qr-outer-box {
+    background: rgba(10, 5, 36, 0.6) !important;
+    border-color: rgba(143, 230, 255, 0.2) !important;
+}
+
+.pos-cart-panel .pos-cart-footer {
+    background: rgba(10, 5, 36, 0.8) !important;
+    border-top: 1px solid rgba(143, 230, 255, 0.2) !important;
+}
+
+.pos-cart-panel .text-dark,
+.pos-cart-panel strong {
+    color: #ffffff !important;
+}
+
+.pos-cart-panel .text-muted {
+    color: #94a3b8 !important;
+}
+
+.pos-cart-panel .text-secondary {
+    color: #cbd5e1 !important;
+}
+
+.pos-cart-panel .border-top {
+    border-color: rgba(143, 230, 255, 0.15) !important;
+}
+
+.pos-cart-panel .form-control,
+.pos-cart-panel .form-select {
+    background-color: rgba(15, 23, 42, 0.8) !important;
+    border-color: rgba(143, 230, 255, 0.25) !important;
+    color: #ffffff !important;
+}
+
+/* Export CSV High-Contrast Styling */
+.export-csv-btn {
+    border-color: #475569 !important;
+    color: #0f172a !important;
+    font-weight: 600 !important;
+}
+
+[data-theme="dark"] .export-csv-btn {
+    border-color: rgba(255, 255, 255, 0.3) !important;
+    color: #f8fafc !important;
+    background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+[data-theme="dark"] .export-csv-btn:hover {
+    background-color: rgba(255, 255, 255, 0.16) !important;
+    color: #38bdf8 !important;
+    border-color: #38bdf8 !important;
+}

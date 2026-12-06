@@ -1,0 +1,170 @@
+{% extends 'base.html' %}
+
+{% block title %}Sign In - Electrodesk{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/login-scene.css') }}">
+<script>
+    document.documentElement.classList.add('login-page');
+    if (document.body) {
+        document.body.classList.add('login-page');
+    } else {
+        document.addEventListener('DOMContentLoaded', function() {
+            document.body.classList.add('login-page');
+        });
+    }
+</script>
+{% endblock %}
+
+{% block content %}
+<div class="login-split-wrapper">
+    <div class="login-split-row">
+        <!-- 3D Exploded Circuit Board Intro Scene (Desktop Left) -->
+        <div class="login-3d-scene-col">
+            <div class="login-canvas-container" id="login-canvas-container">
+                <canvas id="login-board-canvas"></canvas>
+            </div>
+        </div>
+
+        <!-- Login Card Column (Right) -->
+        <div class="login-card-col">
+            <div class="card shadow-lg border-0 overflow-hidden" style="border-radius: 20px;">
+                <div class="card-header text-white text-center py-4 border-0" style="background: linear-gradient(135deg, #0B1B3A 0%, #0F2147 100%);">
+                    <div class="d-inline-flex align-items-center justify-content-center brand-icon-tile mx-auto mb-2" style="width: 48px; height: 48px;">
+                        <i class="bi bi-lightning-charge-fill fs-4"></i>
+                    </div>
+                    <h3 class="fw-bold mb-1 letter-spacing-tight">Electrodesk</h3>
+                    <p class="text-white-50 mb-0 small">Smart Electronics Shop Management &amp; Retail Billing</p>
+                </div>
+                <div class="card-body p-4 p-md-5">
+                    <h5 class="fw-bold text-dark mb-3">Sign In to Your Workspace</h5>
+                    <form method="POST" action="{{ url_for('login') }}" id="loginForm">
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold text-secondary small">Username</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0"><i class="bi bi-person text-muted"></i></span>
+                                <input type="text" name="username" id="usernameInput" class="form-control" placeholder="Enter username" required autofocus>
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label fw-semibold text-secondary small">Password</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light border-end-0"><i class="bi bi-lock text-muted"></i></span>
+                                <input type="password" name="password" id="passwordInput" class="form-control" placeholder="Enter password" required>
+                                <button class="btn btn-outline-secondary" type="button" id="togglePasswordBtn">
+                                    <i class="bi bi-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <button type="submit" id="submitLoginBtn" class="btn btn-navy w-100 py-2 fw-semibold shadow-sm mb-4">
+                            <i class="bi bi-box-arrow-in-right me-1"></i> Sign In to Electrodesk
+                        </button>
+                    </form>
+
+                    <!-- Quick Demo Role Pills Directly on Login Card -->
+                    {% if demo_mode %}
+                    <div class="border-top pt-3 mt-2">
+                        <div class="d-flex align-items-center justify-content-between mb-2">
+                            <span class="text-muted small fw-bold text-uppercase" style="letter-spacing: 0.05em; font-size: 0.72rem;">
+                                <i class="bi bi-lightning-charge-fill text-warning me-1"></i>Quick Demo:
+                            </span>
+                            <span class="badge bg-primary-subtle text-primary border border-primary-subtle" style="font-size: 0.65rem;">1-Click Fill</span>
+                        </div>
+                        
+                        <!-- Direct Role Pills directly clickable on the login card -->
+                        <div class="d-flex flex-wrap gap-2 justify-content-center">
+                            <button type="button" class="btn btn-outline-primary btn-sm rounded-pill px-3 py-1 fw-semibold d-inline-flex align-items-center gap-1 shadow-sm" onclick="fillDemo('admin', 'admin123')" title="Admin - Ram (System Administrator)">
+                                <i class="bi bi-shield-lock-fill"></i> Admin
+                            </button>
+                            <button type="button" class="btn btn-outline-info btn-sm rounded-pill px-3 py-1 fw-semibold d-inline-flex align-items-center gap-1 shadow-sm" onclick="fillDemo('geetha', 'geetha123')" title="Manager - Geetha (Shop Manager)">
+                                <i class="bi bi-briefcase-fill"></i> Manager
+                            </button>
+                            <button type="button" class="btn btn-outline-success btn-sm rounded-pill px-3 py-1 fw-semibold d-inline-flex align-items-center gap-1 shadow-sm" onclick="fillDemo('sai', 'sai123')" title="Sales - Sai (Sales Staff)">
+                                <i class="bi bi-cart-check-fill"></i> Sales
+                            </button>
+                            <button type="button" class="btn btn-outline-warning btn-sm rounded-pill px-3 py-1 fw-semibold d-inline-flex align-items-center gap-1 shadow-sm" onclick="fillDemo('suresh', 'suresh123')" title="Owner - Suresh (Shop Owner)">
+                                <i class="bi bi-person-badge-fill"></i> Owner
+                            </button>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+                <!-- Dark Footer (Eliminates beige/cream strip) -->
+                <div class="card-footer login-card-footer-dark text-center py-3 border-0">
+                    <i class="bi bi-shield-check me-1" style="color: #22d3ee;"></i> Electrodesk Retail Operations &bull; Authorized Access
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Power-On Flash Overlay -->
+<div id="login-poweron-overlay" class="login-poweron-overlay"></div>
+{% endblock %}
+
+{% block scripts %}
+<!-- Three.js r143 – local ES modules via import map (pinned) -->
+<script type="importmap">
+{
+  "imports": {
+    "three": "{{ url_for('static', filename='vendor/three/three.module.js') }}",
+    "three/addons/": "{{ url_for('static', filename='vendor/three/addons/') }}"
+  }
+}
+</script>
+<script type="module" src="{{ url_for('static', filename='js/circuit-board.js') }}"></script>
+
+<script>
+let submitting = false;
+
+function executeSubmit() {
+    submitting = true;
+    document.getElementById('loginForm').submit();
+}
+
+function fillDemo(username, password) {
+    document.getElementById('usernameInput').value = username;
+    document.getElementById('passwordInput').value = password;
+    if (window.triggerBoardPowerOn && !submitting) {
+        submitting = true;
+        window.triggerBoardPowerOn(function() {
+            document.getElementById('loginForm').submit();
+        });
+    } else {
+        executeSubmit();
+    }
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    const toggleBtn = document.getElementById('togglePasswordBtn');
+    if (toggleBtn) {
+        toggleBtn.addEventListener('click', function() {
+            const pwd = document.getElementById('passwordInput');
+            const icon = this.querySelector('i');
+            if (pwd.type === 'password') {
+                pwd.type = 'text';
+                icon.className = 'bi bi-eye-slash';
+            } else {
+                pwd.type = 'password';
+                icon.className = 'bi bi-eye';
+            }
+        });
+    }
+
+    const form = document.getElementById('loginForm');
+    if (form) {
+        form.addEventListener('submit', function(e) {
+            if (submitting) return; // Allow form submission to proceed
+            if (window.triggerBoardPowerOn) {
+                e.preventDefault();
+                submitting = true;
+                window.triggerBoardPowerOn(function() {
+                    form.submit();
+                });
+            }
+        });
+    }
+});
+</script>
+{% endblock %}

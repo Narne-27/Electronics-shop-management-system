@@ -1,0 +1,817 @@
+{% extends 'base.html' %}
+
+{% block title %}Warranty Tracking Center - Electrodesk{% endblock %}
+
+{% block content %}
+<div class="page-header-container">
+    <div>
+        <h1 class="page-title-h1">Warranty Management & Claims Center</h1>
+        <p class="page-subtitle-muted">Serial number tracking, manufacturer warranty periods, claims registration, and review</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="{{ url_for('warranty_csv') }}" class="btn btn-outline-secondary d-flex align-items-center gap-2 shadow-sm">
+            <i class="bi bi-file-earmark-arrow-down"></i>
+            <span>Export CSV</span>
+        </a>
+        <a href="{{ url_for('warranty', tab='claims') }}" class="btn btn-outline-info d-flex align-items-center gap-2 shadow-sm">
+            <i class="bi bi-clipboard-check"></i>
+            <span>Review Claims</span>
+        </a>
+        <button type="button" class="btn btn-navy d-flex align-items-center gap-2 shadow-sm" data-action="claim" data-target-modal="#claimModalGeneric">
+            <i class="bi bi-shield-plus"></i>
+            <span>Register Claim</span>
+        </button>
+    </div>
+</div>
+
+<!-- 4 KPI Cards: Active, Expiring Soon, Expired, Open Claims -->
+<div class="row g-3 mb-4">
+    <!-- Active Warranties -->
+    <div class="col-12 col-sm-6 col-xl-3">
+        <a href="{{ url_for('warranty', tab='active') }}" class="text-decoration-none">
+            <div class="kpi-card">
+                <div class="kpi-top-row">
+                    <span class="kpi-label-uppercase">Active Coverage</span>
+                    <div class="kpi-tile kpi-tile-green">
+                        <i class="bi bi-shield-check"></i>
+                    </div>
+                </div>
+                <div class="kpi-value-large text-success">{{ active_count }}</div>
+                <div class="kpi-subtext-muted">Devices covered under valid warranty</div>
+            </div>
+        </a>
+    </div>
+
+    <!-- Expiring Soon (<=30 Days) -->
+    <div class="col-12 col-sm-6 col-xl-3">
+        <a href="{{ url_for('warranty', tab='expiring') }}" class="text-decoration-none">
+            <div class="kpi-card {% if expiring_count > 0 %}border-warning border-opacity-50 alert-pulse{% endif %}">
+                <div class="kpi-top-row">
+                    <span class="kpi-label-uppercase">Expiring Soon</span>
+                    <div class="kpi-tile kpi-tile-yellow">
+                        <i class="bi bi-clock-history"></i>
+                    </div>
+                </div>
+                <div class="kpi-value-large text-warning text-dark">{{ expiring_count }}</div>
+                <div class="kpi-subtext-muted">Expiring within 30 days &bull; Action required</div>
+            </div>
+        </a>
+    </div>
+
+    <!-- Expired Warranties -->
+    <div class="col-12 col-sm-6 col-xl-3">
+        <a href="{{ url_for('warranty', tab='expired') }}" class="text-decoration-none">
+            <div class="kpi-card">
+                <div class="kpi-top-row">
+                    <span class="kpi-label-uppercase">Expired Warranties</span>
+                    <div class="kpi-tile kpi-tile-red">
+                        <i class="bi bi-shield-x"></i>
+                    </div>
+                </div>
+                <div class="kpi-value-large text-danger">{{ expired_count }}</div>
+                <div class="kpi-subtext-muted">Coverage elapsed &bull; Eligible for renewal</div>
+            </div>
+        </a>
+    </div>
+
+    <!-- Open Claims -->
+    <div class="col-12 col-sm-6 col-xl-3">
+        <a href="{{ url_for('warranty', tab='claims') }}" class="text-decoration-none">
+            <div class="kpi-card">
+                <div class="kpi-top-row">
+                    <span class="kpi-label-uppercase">Open Service Claims</span>
+                    <div class="kpi-tile kpi-tile-blue">
+                        <i class="bi bi-tools"></i>
+                    </div>
+                </div>
+                <div class="kpi-value-large text-primary">{{ claims_count }}</div>
+                <div class="kpi-subtext-muted">Undergoing diagnostics &bull; Click to review</div>
+            </div>
+        </a>
+    </div>
+</div>
+
+<!-- Tabs: All | Active | Expiring Soon | Expired | Claims Review -->
+<ul class="nav nav-pills custom-nav-pills mb-3">
+    <li class="nav-item">
+        <a class="nav-link {% if current_tab == 'all' %}active{% endif %}" href="{{ url_for('warranty', tab='all', search=search, category=selected_category, brand=selected_brand, sort=current_sort) }}">
+            All Warranties
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link {% if current_tab == 'active' %}active{% endif %}" href="{{ url_for('warranty', tab='active', search=search, category=selected_category, brand=selected_brand, sort=current_sort) }}">
+            Active <span class="badge bg-success ms-1">{{ active_count }}</span>
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link {% if current_tab == 'expiring' %}active{% endif %}" href="{{ url_for('warranty', tab='expiring', search=search, category=selected_category, brand=selected_brand, sort=current_sort) }}">
+            Expiring Soon <span class="badge bg-warning text-dark ms-1">{{ expiring_count }}</span>
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link {% if current_tab == 'expired' %}active{% endif %}" href="{{ url_for('warranty', tab='expired', search=search, category=selected_category, brand=selected_brand, sort=current_sort) }}">
+            Expired <span class="badge bg-danger ms-1">{{ expired_count }}</span>
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link {% if current_tab == 'claims' %}active{% endif %}" href="{{ url_for('warranty', tab='claims') }}">
+            Claims Review <span class="badge bg-primary ms-1">{{ claims_count }}</span>
+        </a>
+    </li>
+</ul>
+
+<!-- Search & Filtering Bar (When on Warranty tabs) -->
+{% if current_tab != 'claims' %}
+<div class="card border-0 shadow-sm rounded-4 mb-4">
+    <div class="card-body p-3">
+        <form method="GET" action="{{ url_for('warranty') }}" class="row g-2 align-items-center">
+            <input type="hidden" name="tab" value="{{ current_tab }}">
+
+            <div class="col-12 col-md-4">
+                <div class="input-group">
+                    <span class="input-group-text bg-white border-end-0"><i class="bi bi-search text-muted"></i></span>
+                    <input type="text" name="search" class="form-control border-start-0" placeholder="Search Serial/IMEI, Invoice #, Product, Customer..." value="{{ search }}">
+                </div>
+            </div>
+
+            <div class="col-6 col-md-2">
+                <select name="category" class="form-select">
+                    <option value="">All Categories</option>
+                    {% for cat in categories %}
+                    <option value="{{ cat.category_id }}" {% if selected_category|string == cat.category_id|string %}selected{% endif %}>{{ cat.category_name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-6 col-md-2">
+                <select name="brand" class="form-select">
+                    <option value="">All Brands</option>
+                    {% for b in brands %}
+                    <option value="{{ b.brand }}" {% if selected_brand == b.brand %}selected{% endif %}>{{ b.brand }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-6 col-md-2">
+                <select name="sort" class="form-select">
+                    <option value="expiry_asc" {% if current_sort == 'expiry_asc' %}selected{% endif %}>Expiry (Earliest First)</option>
+                    <option value="expiry_desc" {% if current_sort == 'expiry_desc' %}selected{% endif %}>Expiry (Latest First)</option>
+                </select>
+            </div>
+
+            <div class="col-6 col-md-2 d-flex gap-2">
+                <button type="submit" class="btn btn-navy w-100">Filter</button>
+                {% if search or selected_category or selected_brand or current_sort != 'expiry_asc' or current_tab != 'all' %}
+                <a href="{{ url_for('warranty') }}" class="btn btn-outline-secondary" title="Clear Filters"><i class="bi bi-x-lg"></i></a>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+</div>
+{% endif %}
+
+{% if current_tab == 'claims' %}
+<!-- Claims Review Table -->
+<div class="card border-0 shadow-sm rounded-4">
+    <div class="card-header bg-transparent py-3 d-flex justify-content-between align-items-center">
+        <h5 class="mb-0 fw-bold"><i class="bi bi-tools text-primary me-2"></i>Service Claims & Diagnostic Review</h5>
+        <button type="button" class="btn btn-navy btn-sm d-flex align-items-center gap-1" data-action="claim" data-target-modal="#claimModalGeneric">
+            <i class="bi bi-plus-circle"></i> New Claim
+        </button>
+    </div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-4">Claim #</th>
+                        <th>Product & Model</th>
+                        <th>Serial / IMEI</th>
+                        <th>Customer</th>
+                        <th>Claim Date</th>
+                        <th>Defect / Issue</th>
+                        <th>Status</th>
+                        <th>Resolution Notes</th>
+                        <th class="text-end pe-4">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for c in open_claims %}
+                    <tr>
+                        <td class="ps-4">
+                            <span class="badge bg-dark font-monospace">{{ c.claim_number }}</span>
+                        </td>
+                        <td>
+                            <div class="fw-semibold text-dark">{{ c.product_name or 'N/A' }}</div>
+                            <small class="text-muted font-monospace">{{ c.product_code or '' }}</small>
+                        </td>
+                        <td>
+                            <code class="fw-bold text-dark">{{ c.serial_number }}</code>
+                        </td>
+                        <td>
+                            {% if c.customer_name %}
+                            <div class="fw-semibold text-dark">{{ c.customer_name }}</div>
+                            <small class="text-muted">{{ c.phone or '' }}</small>
+                            {% else %}
+                            <span class="text-muted fst-italic">Walk-in Buyer</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ c.claim_date|date_in if c.claim_date else 'N/A' }}</td>
+                        <td>
+                            <span class="d-inline-block text-truncate" style="max-width: 200px;" title="{{ c.issue_description }}">
+                                {{ c.issue_description }}
+                            </span>
+                        </td>
+                        <td>
+                            {% if c.status == 'Open' %}
+                            <span class="badge bg-warning text-dark py-1 px-2">Open</span>
+                            {% elif c.status == 'In Review' %}
+                            <span class="badge bg-info text-dark py-1 px-2">In Review</span>
+                            {% elif c.status == 'Approved' %}
+                            <span class="badge bg-primary py-1 px-2">Approved</span>
+                            {% elif c.status == 'Resolved' %}
+                            <span class="badge bg-success py-1 px-2">Resolved</span>
+                            {% elif c.status == 'Rejected' %}
+                            <span class="badge bg-danger py-1 px-2">Rejected</span>
+                            {% else %}
+                            <span class="badge bg-secondary py-1 px-2">{{ c.status }}</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if c.resolution_notes %}
+                            <span class="small text-dark d-inline-block text-truncate" style="max-width: 180px;" title="{{ c.resolution_notes }}">
+                                {{ c.resolution_notes }}
+                            </span>
+                            {% else %}
+                            <span class="text-muted small fst-italic">Pending triage</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-end pe-4">
+                            <button type="button" class="btn btn-sm btn-outline-info d-flex align-items-center gap-1 ms-auto" data-action="review" data-target-modal="#reviewClaimModal{{ c.claim_id }}" title="Review Claim">
+                                <i class="bi bi-pencil-square"></i> Review
+                            </button>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="9" class="text-center py-5 text-muted">
+                            <i class="bi bi-shield-check fs-1 text-success opacity-50 d-block mb-2"></i>
+                            No warranty claims registered yet.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% else %}
+
+<!-- Warranties Table -->
+<div class="card border-0 shadow-sm rounded-4">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-4">Warranty ID</th>
+                        <th>Product & Model</th>
+                        <th>Serial / IMEI</th>
+                        <th>Customer</th>
+                        <th>Invoice No</th>
+                        <th>Purchase Date</th>
+                        <th>Period</th>
+                        <th>Expiry Date</th>
+                        <th>Days Left</th>
+                        <th>Status</th>
+                        <th class="text-end pe-4">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for w in warranties %}
+                    <tr>
+                        <td class="ps-4">
+                            <span class="badge bg-light text-dark border font-monospace">WAR-{{ "%04d"|format(w.item_id) }}</span>
+                        </td>
+                        <td>
+                            <div class="fw-semibold text-dark">{{ w.product_name }}</div>
+                            <small class="text-muted">{{ w.brand }}</small>
+                        </td>
+                        <td>
+                            {% if w.serial_number %}
+                            <code class="fw-bold text-dark">{{ w.serial_number }}</code>
+                            {% else %}
+                            <span class="text-muted small">N/A</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if w.customer_name %}
+                            <div class="fw-semibold text-dark">{{ w.customer_name }}</div>
+                            <small class="text-muted">{{ w.customer_phone or '' }}</small>
+                            {% else %}
+                            <span class="text-muted fst-italic">Retail Counter</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <a href="{{ url_for('invoice_view', sale_id=w.sale_id) }}" class="fw-semibold font-monospace text-primary text-decoration-none">
+                                {{ w.invoice_number }}
+                            </a>
+                        </td>
+                        <td>{{ w.sale_date|date_in }}</td>
+                        <td><span class="badge bg-light text-secondary border">{{ w.warranty_months }} Mo</span></td>
+                        <td>
+                            <span class="fw-bold text-dark">{{ w.warranty_expiry_date|date_in }}</span>
+                        </td>
+                        <td>
+                            {% if w.days_left < 0 %}
+                            <span class="badge badge-days-red">{{ w.days_left|abs }}d ago</span>
+                            {% elif w.days_left <= 30 %}
+                            <span class="badge badge-days-amber">{{ w.days_left }}d left</span>
+                            {% else %}
+                            <span class="badge badge-days-green">{{ w.days_left }}d left</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <span class="badge {{ w.badge_class }} py-1 px-2">
+                                {{ w.status }}
+                            </span>
+                        </td>
+                        <td class="text-end pe-4">
+                            <div class="btn-group btn-group-sm">
+                                <button type="button" class="btn btn-outline-primary" data-action="view" data-target-modal="#viewModal{{ w.item_id }}" title="View Certificate">
+                                    <i class="bi bi-eye"></i> View
+                                </button>
+                                {% if w.status == 'Expired' %}
+                                <button type="button" class="btn btn-outline-secondary opacity-50 disabled" disabled title="Warranty Expired - Claims Inactive">
+                                    <i class="bi bi-tools"></i> Claim
+                                </button>
+                                {% else %}
+                                <button type="button" class="btn btn-outline-warning text-dark" data-action="claim" data-target-modal="#claimModal{{ w.item_id }}" title="Register Claim">
+                                    <i class="bi bi-tools"></i> Claim
+                                </button>
+                                {% endif %}
+                                {% if w.claim_id %}
+                                <button type="button" class="btn btn-outline-info" data-action="review" data-target-modal="#reviewClaimModal{{ w.claim_id }}" title="Review Claim ({{ w.claim_status }})">
+                                    <i class="bi bi-clipboard-check"></i> Review
+                                </button>
+                                {% endif %}
+                                <button type="button" class="btn btn-outline-success" data-action="renew" data-target-modal="#renewModal{{ w.item_id }}" title="Renew Coverage">
+                                    <i class="bi bi-arrow-repeat"></i> Renew
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="11" class="text-center py-5 text-muted">
+                            <i class="bi bi-shield-slash fs-1 text-secondary opacity-50 d-block mb-2"></i>
+                            No warranty records match your criteria.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- ========================================================== -->
+<!-- MODALS SECTION (Placed outside tables/cards to avoid stacking bugs) -->
+<!-- ========================================================== -->
+
+<!-- 1. Generic Register Claim Modal -->
+<div class="modal fade text-start" id="claimModalGeneric" tabindex="-1" aria-labelledby="claimModalGenericLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0">
+            <form method="POST" action="{{ url_for('warranty_claim_register') }}">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold" id="claimModalGenericLabel">
+                        <i class="bi bi-shield-plus text-primary me-2"></i>Register Warranty Claim
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Serial Number / IMEI *</label>
+                        <input type="text" name="serial_number" class="form-control font-monospace" placeholder="Enter device serial number..." required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Claim Type *</label>
+                        <select name="claim_type" class="form-select" required>
+                            <option value="Manufacturer Service">Authorized Manufacturer Service</option>
+                            <option value="Hardware Replacement">In-Store Replacement</option>
+                            <option value="Display Repair">Display / Screen Service</option>
+                            <option value="Battery Service">Battery Performance Degradation</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Defect Description *</label>
+                        <textarea name="claim_reason" class="form-control" rows="3" placeholder="Describe the customer's reported issue..." required></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-navy">
+                        <i class="bi bi-send me-1"></i> Submit Claim
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- 2. Per-Item Modals for Warranties (View, Claim, Renew) -->
+{% for w in warranties %}
+<!-- View Certificate Modal -->
+<div class="modal fade text-start" id="viewModal{{ w.item_id }}" tabindex="-1" aria-labelledby="viewModalLabel{{ w.item_id }}" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0">
+            <div class="modal-header border-0 bg-light">
+                <h5 class="modal-title fw-bold" id="viewModalLabel{{ w.item_id }}">
+                    <i class="bi bi-shield-check text-success me-2"></i>Warranty Certificate
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body p-4">
+                <div class="text-center py-3 mb-3 border-bottom">
+                    <span class="badge {{ w.badge_class }} fs-6 px-3 py-2 text-uppercase mb-2">
+                        {{ w.status }}
+                    </span>
+                    <h5 class="fw-bold text-dark mb-0">{{ w.product_name }}</h5>
+                    <div class="text-muted font-monospace mt-1">Serial/IMEI: {{ w.serial_number or 'Not Recorded' }}</div>
+                </div>
+
+                <div class="row g-2 small">
+                    <div class="col-6 text-muted">Customer Name:</div>
+                    <div class="col-6 fw-semibold text-dark text-end">{{ w.customer_name or 'Retail Buyer' }}</div>
+
+                    <div class="col-6 text-muted">Customer Phone:</div>
+                    <div class="col-6 fw-semibold text-dark text-end">{{ w.customer_phone or 'N/A' }}</div>
+
+                    <div class="col-6 text-muted">Invoice Reference:</div>
+                    <div class="col-6 fw-semibold text-dark text-end">
+                        <a href="{{ url_for('invoice_view', sale_id=w.sale_id) }}" class="text-decoration-none">
+                            {{ w.invoice_number }}
+                        </a>
+                    </div>
+
+                    <div class="col-6 text-muted">Purchase Date:</div>
+                    <div class="col-6 fw-semibold text-dark text-end">{{ w.sale_date|date_in }}</div>
+
+                    <div class="col-6 text-muted">Warranty Period:</div>
+                    <div class="col-6 fw-semibold text-dark text-end">{{ w.warranty_months }} Months Standard</div>
+
+                    <div class="col-6 text-muted">Expiry Date:</div>
+                    <div class="col-6 fw-bold text-dark text-end">{{ w.warranty_expiry_date|date_in }}</div>
+
+                    <div class="col-6 text-muted">Days Left:</div>
+                    <div class="col-6 fw-bold text-end">
+                        {% if w.days_left < 0 %}
+                        <span class="text-danger">{{ w.days_left|abs }} days ago</span>
+                        {% elif w.days_left <= 30 %}
+                        <span class="text-warning">{{ w.days_left }} days left</span>
+                        {% else %}
+                        <span class="text-success">{{ w.days_left }} days left</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer border-0">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <a href="{{ url_for('invoice_view', sale_id=w.sale_id) }}" class="btn btn-navy">
+                    <i class="bi bi-printer me-1"></i> View Invoice
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Register Claim Modal -->
+<div class="modal fade text-start" id="claimModal{{ w.item_id }}" tabindex="-1" aria-labelledby="claimModalLabel{{ w.item_id }}" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0">
+            <form method="POST" action="{{ url_for('warranty_claim_register') }}">
+                <input type="hidden" name="item_id" value="{{ w.item_id }}">
+                <input type="hidden" name="serial_number" value="{{ w.serial_number or '' }}">
+                <input type="hidden" name="customer_id" value="{{ w.customer_id or '' }}">
+                <input type="hidden" name="product_id" value="{{ w.product_id }}">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold" id="claimModalLabel{{ w.item_id }}">
+                        <i class="bi bi-tools text-warning me-2"></i>Register Warranty Claim
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="p-3 bg-light rounded-3 mb-3 border">
+                        <div class="fw-bold text-dark">{{ w.product_name }}</div>
+                        <div class="small text-muted">Serial: <code>{{ w.serial_number or 'N/A' }}</code> &bull; Status: {{ w.status }}</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Claim Type *</label>
+                        <select name="claim_type" class="form-select" required>
+                            <option value="Manufacturer Service">Authorized Manufacturer Service</option>
+                            <option value="Hardware Replacement">In-Store Replacement</option>
+                            <option value="Display Repair">Display / Screen Service</option>
+                            <option value="Battery Service">Battery Performance Degradation</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Defect Description *</label>
+                        <textarea name="claim_reason" class="form-control" rows="3" placeholder="Describe the hardware defect reported by the customer..." required></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-warning text-dark fw-semibold">
+                        <i class="bi bi-send me-1"></i> Submit Claim
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Renew Warranty Modal -->
+<div class="modal fade text-start" id="renewModal{{ w.item_id }}" tabindex="-1" aria-labelledby="renewModalLabel{{ w.item_id }}" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0">
+            <form method="POST" action="{{ url_for('warranty_renew', item_id=w.item_id) }}">
+                <input type="hidden" name="item_id" value="{{ w.item_id }}">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold" id="renewModalLabel{{ w.item_id }}">
+                        <i class="bi bi-arrow-repeat text-success me-2"></i>Renew Extended Warranty
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="p-3 bg-light rounded-3 mb-3 border">
+                        <div class="fw-bold text-dark">{{ w.product_name }}</div>
+                        <div class="small text-muted">Current Expiry: {{ w.warranty_expiry_date|date_in }}</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Extension Period *</label>
+                        <select name="months" class="form-select" required>
+                            <option value="6">Extend by 6 Months</option>
+                            <option value="12" selected>Extend by 12 Months (1 Year)</option>
+                            <option value="24">Extend by 24 Months (2 Years)</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Renewal Fee (₹)</label>
+                        <input type="number" step="0.01" name="renewal_fee" class="form-control" value="999.00">
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-success">
+                        <i class="bi bi-check-lg me-1"></i> Confirm Renewal
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endfor %}
+
+<!-- 3. Review Claim Modals (For all claims in open_claims) -->
+{% for c in open_claims %}
+<div class="modal fade text-start" id="reviewClaimModal{{ c.claim_id }}" tabindex="-1" aria-labelledby="reviewClaimModalLabel{{ c.claim_id }}" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content rounded-4 border-0">
+            <form method="POST" action="{{ url_for('warranty_claim_update', claim_id=c.claim_id) }}">
+                <div class="modal-header border-0 pb-0">
+                    <h5 class="modal-title fw-bold" id="reviewClaimModalLabel{{ c.claim_id }}">
+                        <i class="bi bi-clipboard-check text-info me-2"></i>Review Service Claim
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="p-3 bg-light rounded-3 mb-3 border">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="badge bg-secondary font-monospace">{{ c.claim_number }}</span>
+                            <span class="small text-muted">{{ c.claim_date|date_in if c.claim_date else '' }}</span>
+                        </div>
+                        <div class="fw-bold text-dark">{{ c.product_name }}</div>
+                        <div class="small text-muted">
+                            Serial: <code>{{ c.serial_number }}</code> &bull; Customer: {{ c.customer_name or 'Retail Buyer' }} ({{ c.phone or 'N/A' }})
+                        </div>
+                        <div class="mt-2 p-2 bg-white rounded border small">
+                            <span class="fw-semibold text-secondary">Reported Defect:</span>
+                            <p class="mb-0 text-dark">{{ c.issue_description }}</p>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Claim Status *</label>
+                        <select name="status" class="form-select" required>
+                            <option value="Open" {% if c.status == 'Open' %}selected{% endif %}>Open (Pending Triage)</option>
+                            <option value="In Review" {% if c.status == 'In Review' %}selected{% endif %}>In Review (Service Center Diagnostic)</option>
+                            <option value="Approved" {% if c.status == 'Approved' %}selected{% endif %}>Approved (Repair / Replacement Authorized)</option>
+                            <option value="Resolved" {% if c.status == 'Resolved' %}selected{% endif %}>Resolved (Device Repaired / Replaced)</option>
+                            <option value="Rejected" {% if c.status == 'Rejected' %}selected{% endif %}>Rejected (Physical / Liquid Damage - Void)</option>
+                            <option value="Closed" {% if c.status == 'Closed' %}selected{% endif %}>Closed (Handed back to customer)</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Resolution Notes & Actions</label>
+                        <textarea name="resolution_notes" class="form-control" rows="3" placeholder="Enter diagnostic outcomes, parts replaced, RMA tracking #, or rejection reason...">{{ c.resolution_notes or '' }}</textarea>
+                    </div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-check2-circle me-1"></i> Update Status
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endfor %}
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+// ========================================================
+// FIX 2: Warranty Modal Lifecycle, Stacking & Delegation
+// ========================================================
+
+let activeModalEl = null;
+
+// Move modals directly under <body> to break out of .main-wrapper stacking context
+function moveModalsToBody() {
+    document.querySelectorAll('.modal').forEach(function(m) {
+        if (m.parentElement !== document.body) {
+            document.body.appendChild(m);
+        }
+    });
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', moveModalsToBody);
+} else {
+    moveModalsToBody();
+}
+
+function closeModal(targetModal) {
+    try {
+        const modalsToClose = targetModal ? [targetModal] : document.querySelectorAll('.modal.show');
+        modalsToClose.forEach(m => {
+            if (window.bootstrap && bootstrap.Modal) {
+                const instance = bootstrap.Modal.getInstance(m);
+                if (instance) {
+                    try { instance.hide(); } catch (e) {}
+                }
+            }
+            m.classList.remove('show');
+            m.style.display = 'none';
+            m.style.pointerEvents = 'none';
+            m.setAttribute('aria-hidden', 'true');
+            m.removeAttribute('aria-modal');
+        });
+    } catch (err) {
+        console.warn('Error during closeModal:', err);
+    } finally {
+        // 1. Remove all lingering backdrop elements from DOM
+        document.querySelectorAll('.modal-backdrop').forEach(el => {
+            el.classList.remove('show');
+            el.style.pointerEvents = 'none';
+            el.remove();
+        });
+
+        // 2. Clear all locked body & html styles/classes
+        document.body.classList.remove('modal-open');
+        document.body.style.removeProperty('overflow');
+        document.body.style.removeProperty('padding-right');
+        document.body.style.removeProperty('pointer-events');
+
+        if (document.documentElement) {
+            document.documentElement.classList.remove('modal-open');
+            document.documentElement.style.removeProperty('overflow');
+            document.documentElement.style.removeProperty('pointer-events');
+        }
+
+        // 3. Ensure any modal without .show is strictly hidden and non-blocking
+        document.querySelectorAll('.modal:not(.show)').forEach(m => {
+            m.style.display = 'none';
+            m.style.pointerEvents = 'none';
+            m.setAttribute('aria-hidden', 'true');
+        });
+
+        activeModalEl = null;
+    }
+}
+
+function openModal(selectorOrId) {
+    try {
+        const selector = selectorOrId.startsWith('#') ? selectorOrId : '#' + selectorOrId;
+        const modalEl = document.querySelector(selector);
+        if (!modalEl) {
+            console.warn('Target modal not found:', selectorOrId);
+            return;
+        }
+
+        // Rapid/double-click debounce: already showing this modal
+        if (activeModalEl === modalEl && modalEl.classList.contains('show')) {
+            return;
+        }
+
+        // Close any other active modal first
+        closeModal();
+
+        // Move to body if needed to ensure highest stacking order
+        if (modalEl.parentElement !== document.body) {
+            document.body.appendChild(modalEl);
+        }
+
+        activeModalEl = modalEl;
+        modalEl.style.display = 'block';
+        modalEl.style.pointerEvents = 'auto';
+
+        if (window.bootstrap && bootstrap.Modal) {
+            const instance = bootstrap.Modal.getOrCreateInstance(modalEl, {
+                backdrop: true,
+                keyboard: true,
+                focus: true
+            });
+            instance.show();
+        } else {
+            modalEl.classList.add('show');
+            modalEl.removeAttribute('aria-hidden');
+            modalEl.setAttribute('aria-modal', 'true');
+            document.body.classList.add('modal-open');
+        }
+    } catch (err) {
+        console.error('Error opening modal:', err);
+        closeModal();
+    }
+}
+
+// Delegated event listener on document for View / Claim / Renew / Review
+document.addEventListener('click', function(e) {
+    // 1. Action buttons: View, Claim, Renew, Review
+    const actionBtn = e.target.closest('[data-action]');
+    if (actionBtn) {
+        // Disabled buttons must not trigger actions
+        if (actionBtn.disabled || actionBtn.classList.contains('disabled') || actionBtn.getAttribute('aria-disabled') === 'true') {
+            e.preventDefault();
+            e.stopPropagation();
+            return;
+        }
+
+        const targetModal = actionBtn.getAttribute('data-target-modal') || actionBtn.getAttribute('data-bs-target');
+        if (targetModal) {
+            e.preventDefault();
+            e.stopPropagation();
+            openModal(targetModal);
+            return;
+        }
+    }
+
+    // 2. Dismiss buttons: Close, Cancel, X
+    const dismissBtn = e.target.closest('[data-bs-dismiss="modal"], .btn-close');
+    if (dismissBtn) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeModal();
+        return;
+    }
+
+    // 3. Direct click on modal background backdrop
+    if (e.target.classList.contains('modal') && e.target.classList.contains('show')) {
+        closeModal(e.target);
+        return;
+    }
+
+    // 4. "View Invoice" link inside certificate modal: clean up before leaving
+    const viewInvoiceBtn = e.target.closest('a[href*="/invoice/"]');
+    if (viewInvoiceBtn && viewInvoiceBtn.closest('.modal')) {
+        closeModal();
+    }
+});
+
+// Escape key listener for modal exit
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' || e.key === 'Esc') {
+        const openModalEl = document.querySelector('.modal.show');
+        if (openModalEl) {
+            closeModal(openModalEl);
+        }
+    }
+});
+
+// Back/Forward navigation cache cleanup
+window.addEventListener('pageshow', function() {
+    closeModal();
+});
+
+// Bootstrap hidden.bs.modal listener as backup
+document.addEventListener('hidden.bs.modal', function(e) {
+    closeModal(e.target);
+});
+</script>
+{% endblock %}

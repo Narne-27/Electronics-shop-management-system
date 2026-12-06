@@ -1,0 +1,253 @@
+/**
+ * Electrodesk – Studio Motherboard Scene Stylesheet
+ * Scoped strictly to /login page only.
+ */
+
+/* Remove old particle / tunnel background on /login only */
+body.login-page #scene,
+body.login-page #tunnel-overlay,
+body.login-page #vignette-overlay,
+html.login-page #scene,
+html.login-page #tunnel-overlay,
+html.login-page #vignette-overlay {
+    display: none !important;
+}
+
+body.login-page,
+html.login-page body {
+    background: linear-gradient(165deg, #0b1224 0%, #050814 100%) !important;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* Split Layout Container */
+.login-split-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem 2rem;
+    position: relative;
+    z-index: 2;
+    overflow-y: auto;
+}
+
+.login-split-row {
+    width: 100%;
+    max-width: 1760px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+/* 3D Scene Column (Left Side) */
+.login-3d-scene-col {
+    flex: 1 1 58%;
+    height: clamp(520px, 82vh, 880px);
+    min-height: 500px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: auto;
+    z-index: 2;
+}
+
+/* 3D Canvas wrapper (faint radial glow so contact shadow reads cleanly) */
+.login-canvas-container {
+    width: 100%;
+    height: 100%;
+    min-height: 480px;
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(ellipse 64% 52% at 50% 52%, rgba(36, 70, 135, 0.48) 0%, rgba(18, 36, 74, 0.22) 45%, transparent 76%);
+}
+
+#login-board-canvas {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 440px;
+    display: block;
+    outline: none;
+    cursor: grab;
+    position: relative;
+    z-index: 2;
+}
+
+#login-board-canvas:active {
+    cursor: grabbing;
+}
+
+/* Login Card Column (Right Side - Never Overlapped) */
+.login-card-col {
+    flex: 0 0 460px;
+    max-width: 470px;
+    position: relative;
+    z-index: 3;
+}
+
+/* Card Dark Footer (Fixes cream/beige strip) */
+.login-card-footer-dark {
+    background: #0B1B3A !important;
+    color: #94a3b8 !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+    font-size: 0.8rem;
+    letter-spacing: 0.02em;
+}
+
+/* Power-On Flash Overlay on Login Submit */
+.login-poweron-overlay {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(34, 211, 238, 0.40) 0%, rgba(11, 18, 36, 0.15) 70%, transparent 100%);
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0;
+    transition: opacity 0.22s ease-in;
+}
+
+.login-poweron-active {
+    opacity: 1;
+}
+
+/* Fallback Container if WebGL is unavailable */
+.login-board-fallback,
+.webgl-fallback-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #94a3b8;
+    padding: 2rem;
+    position: relative;
+    border-radius: 16px;
+    background: radial-gradient(circle at center, rgba(34, 211, 238, 0.08) 0%, rgba(11, 27, 58, 0.4) 60%, transparent 80%);
+}
+
+.login-board-fallback .fallback-glow {
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(34, 211, 238, 0.18) 0%, transparent 70%);
+    filter: blur(20px);
+    pointer-events: none;
+}
+
+.login-board-fallback .fallback-chip-icon,
+.webgl-fallback-container .fallback-chip-icon {
+    font-size: 3.5rem;
+    color: #22d3ee;
+    margin-bottom: 0.8rem;
+    filter: drop-shadow(0 0 16px rgba(34, 211, 238, 0.4));
+}
+
+.webgl-fallback-image {
+    max-width: 90%;
+    max-height: 75%;
+    object-fit: contain;
+    border-radius: 12px;
+    margin-bottom: 1rem;
+    opacity: 0.92;
+}
+
+.scene-loading-indicator {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    color: #94a3b8;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    pointer-events: none;
+    z-index: 4;
+    transition: opacity 0.25s ease;
+}
+
+.scene-loading-spinner {
+    width: 28px;
+    height: 28px;
+    border: 2px solid rgba(148, 163, 184, 0.2);
+    border-top-color: #38bdf8;
+    border-radius: 50%;
+    animation: spinSceneLoader 0.8s linear infinite;
+}
+
+@keyframes spinSceneLoader {
+    to { transform: rotate(360deg); }
+}
+
+.login-board-fallback .fallback-caption,
+.webgl-fallback-container .fallback-caption {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    color: #cbd5e1;
+    font-weight: 600;
+}
+
+/* Responsive Layout */
+@media (max-width: 991.98px) {
+    .login-split-row {
+        flex-direction: column !important;
+        gap: 1.8rem !important;
+    }
+
+    .login-3d-scene-col {
+        flex: 0 0 380px !important;
+        height: 380px !important;
+        min-height: 340px !important;
+        width: 100% !important;
+        max-width: 520px !important;
+    }
+
+    .login-canvas-container {
+        min-height: 340px !important;
+    }
+
+    #login-board-canvas {
+        min-height: 320px !important;
+    }
+
+    .login-card-col {
+        width: 100% !important;
+        max-width: 480px !important;
+    }
+}
+
+/* Small screens (< 900px): Hide 3D scene entirely, show login card only */
+@media (max-width: 899.98px) {
+    .login-3d-scene-col {
+        display: none !important;
+    }
+
+    .login-card-col {
+        flex: 1 1 100% !important;
+        max-width: 480px !important;
+        margin: 0 auto !important;
+    }
+
+    .login-split-row {
+        justify-content: center !important;
+    }
+}
+
+/* Accessibility: Prefers Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    #login-board-canvas {
+        cursor: default;
+    }
+}

@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+*.backup
+electrodesk.db
+electrodesk.db.backup
+backups/
+.secret_key
+__pycache__/
+.pytest_cache/

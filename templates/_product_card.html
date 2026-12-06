@@ -1,0 +1,42 @@
+{# Reusable Apple-Store-Style Product Card Partial #}
+{% set card_idx = (loop.index0 if loop is defined else index|default(0)) %}
+{% set theme_mod = card_idx % 3 %}
+{% if theme_mod == 0 %}
+    {% set theme_class = 'pc-card--dark' %}
+{% elif theme_mod == 1 %}
+    {% set theme_class = 'pc-card--light' %}
+{% else %}
+    {% set theme_class = 'pc-card--grey' %}
+{% endif %}
+
+{% set detail_url = url_for('product_detail', product_id=product.product_id) %}
+<article class="pc-card {{ theme_class }}" tabindex="0" role="link"
+         aria-label="{{ product.product_name }}" style="cursor: pointer;"
+         onclick="if (!event.target.closest('a')) window.location.href='{{ detail_url }}';"
+         onkeydown="if (event.key === 'Enter' && event.target === this) window.location.href='{{ detail_url }}';">
+    <div class="pc-card-header-stack">
+        {% if product.is_new %}
+        <span class="pc-card-eyebrow">NEW</span>
+        {% else %}
+        <span class="pc-card-eyebrow" style="visibility: hidden;">&nbsp;</span>
+        {% endif %}
+        <h3 class="pc-card-name" title="{{ product.product_name }}">{{ product.product_name }}</h3>
+        <p class="pc-card-tagline">{{ product.tagline or (product.description[:60] ~ '...') }}</p>
+        <div class="pc-card-price">From {{ product.selling_price|inr }}</div>
+    </div>
+
+    <div class="pc-card-image-wrap">
+        <img src="{{ product.image_url or '/static/images/logo.svg' }}" 
+             alt="{{ product.product_name }} studio render" 
+             class="pc-card-image" 
+             loading="lazy" 
+             onerror="this.onerror=null; this.src='/static/images/logo.svg'; this.classList.add('pc-card-image-fallback');">
+    </div>
+
+    <a href="{{ detail_url }}" 
+       class="pc-card-btn" 
+       aria-label="View details for {{ product.product_name }}"
+       title="Explore {{ product.product_name }}">
+        <i class="bi bi-chevron-right"></i>
+    </a>
+</article>
