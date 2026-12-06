@@ -283,3 +283,126 @@ python test_app.py
 ```
 
 The tests cover checkout tampering, atomic rollback, returns, dues, quotations, backup/restore, daily closing, GST, user rules and the MySQL schema splitter.
+
+## API Endpoints
+
+The system is built with Flask. All routes except `/login` require an authenticated session, and access is restricted by role (RBAC).
+
+### JSON APIs
+
+| Endpoint | Method | Purpose |
+|---|---|---|
+| `/api/hub/metrics` | GET | Live metrics for the 3D Hub |
+| `/api/pos/validate-coupon` | POST | Validate a discount coupon at POS |
+| `/api/pos/checkout` | POST | Complete a sale at POS |
+| `/api/warranty/lookup` | GET | Look up warranty by serial or invoice |
+| `/api/returns/invoice-lookup/<invoice_number>` | GET | Fetch invoice details for a return |
+| `/api/global-search` | GET | Global search across the system |
+
+### Authentication and Dashboard
+
+| Endpoint | Method | Purpose |
+|---|---|---|
+| `/login` | GET, POST | User login |
+| `/logout` | GET | User logout |
+| `/` , `/dashboard` | GET | Dashboard with KPI cards |
+| `/hub` | GET | Mirror Hall 3D Hub |
+
+### Products and Categories
+
+| Endpoint | Method | Purpose |
+|---|---|---|
+| `/products` | GET | Product catalog |
+| `/products/<id>` | GET | Product detail |
+| `/products/add` | POST | Add product |
+| `/products/edit/<id>` | POST | Edit product |
+| `/products/delete/<id>` | POST | Delete product |
+| `/products/import-csv` | POST | Bulk import from CSV |
+| `/products/export.csv` | GET | Export products to CSV |
+| `/categories` | GET | List categories |
+| `/categories/add` | POST | Add category |
+| `/categories/edit/<id>` | POST | Edit category |
+| `/categories/delete/<id>` | POST | Delete category |
+
+### Inventory and Customers
+
+| Endpoint | Method | Purpose |
+|---|---|---|
+| `/inventory` | GET | Stock levels and low-stock alerts |
+| `/inventory/adjust` | POST | Adjust stock |
+| `/customers` | GET | List customers |
+| `/customers/<id>` | GET | Customer detail |
+| `/customers/add` | POST | Add customer |
+| `/customers/edit/<id>` | POST | Edit customer |
+| `/customers/delete/<id>` | POST | Delete customer |
+| `/customer-dues` | GET | Outstanding customer dues |
+| `/customer-dues/pay` | POST | Record a due payment |
+
+### Sales, Billing and Returns
+
+| Endpoint | Method | Purpose |
+|---|---|---|
+| `/pos` | GET | Point of Sale screen |
+| `/pos/checkout` | POST | Checkout (form submit) |
+| `/invoices` | GET | List invoices |
+| `/invoice/<sale_id>` | GET | View or print invoice |
+| `/returns` | GET | List returns |
+| `/returns/create` | POST | Create a return |
+| `/quotations` | GET | List quotations |
+| `/quotations/create` | POST | Create quotation |
+| `/quotations/convert/<id>` | POST | Convert quotation |
+| `/quotations/<id>/convert-to-invoice` | POST | Convert quotation to invoice |
+
+### Warranty and Repairs
+
+| Endpoint | Method | Purpose |
+|---|---|---|
+| `/warranty` | GET | Warranty register |
+| `/warranty/claim/add` | POST | Register a warranty claim |
+| `/warranty/claim/update/<id>` | POST | Update claim status |
+| `/warranty/renew/<item_id>` | POST | Renew warranty |
+| `/warranty/export.csv` | GET | Export warranty data |
+| `/repair-tickets` | GET | List repair tickets |
+| `/repair-tickets/create` | POST | Create repair ticket |
+| `/repair-tickets/update-status/<id>` | POST | Update ticket status |
+
+### Delivery and Logistics
+
+| Endpoint | Method | Purpose |
+|---|---|---|
+| `/deliveries` | GET | List deliveries |
+| `/deliveries/create` | POST | Create delivery |
+| `/deliveries/<id>/update-status` | POST | Update delivery status |
+| `/deliveries/<id>/assign` | POST | Assign delivery staff |
+| `/deliveries/<id>/edit` | POST | Edit delivery |
+| `/deliveries/<id>/history` | GET | Delivery timeline history |
+| `/deliveries/staff/create` | POST | Add delivery staff |
+
+### Reports and Finance
+
+| Endpoint | Method | Purpose |
+|---|---|---|
+| `/reports` | GET | Sales reports |
+| `/reports/profit-loss` | GET | Profit and loss report |
+| `/reports/gst` | GET | GST summary |
+| `/reports/gst/export.csv` | GET | Export GST report |
+| `/reports/daily-closing` | GET, POST | Daily closing |
+| `/expenses` | GET | List expenses |
+| `/expenses/add` | POST | Add expense |
+| `/expenses/edit/<id>` | POST | Edit expense |
+| `/expenses/delete/<id>` | POST | Delete expense |
+
+### System and Users
+
+| Endpoint | Method | Purpose |
+|---|---|---|
+| `/notifications` | GET | System notifications |
+| `/audit-log` | GET | Audit log |
+| `/settings` | GET, POST | Shop settings |
+| `/settings/reset-demo` | POST | Reset demo data |
+| `/settings/backup-json` | GET | Download JSON backup |
+| `/settings/restore-json` | POST | Restore from JSON backup |
+| `/users` | GET | List users and roles |
+| `/users/add` | POST | Add user |
+| `/users/edit/<id>` | POST | Edit user |
+| `/users/delete/<id>` | POST | Delete user |
