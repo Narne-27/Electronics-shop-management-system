@@ -1,5 +1,17 @@
 # Electrodesk - Electronics Shop Management System
 
+**Live Demo:** https://electronics-shop-system.onrender.com
+
+**Demo logins:**
+
+| Username | Password | Role |
+|---|---|---|
+| admin | admin123 | System Administrator |
+| geetha | geetha123 | Shop Manager |
+| sai | sai123 | Sales Staff |
+| suresh | suresh123 | Shop Owner |
+| vikram | delivery123 | Delivery Staff |
+
 A complete, modern, functional, and user-friendly web-based **Electronics Shop Management System** built with **Python Flask**, **Bootstrap 5**, **HTML5/CSS3/JavaScript**, and **MySQL** (with zero-dependency SQLite fallback for immediate local execution).
 
 Designed specifically for electronics retail outlets, computer stores, mobile phone shops, and consumer electronics distributors across India.
